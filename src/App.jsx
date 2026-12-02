@@ -1,8 +1,39 @@
+import Accordian from "./assets/components/Accordian"
 import Card from "./assets/components/Card"
+import EmployeeTable from "./assets/components/EmployeeTable"
 import ProductCard from "./assets/components/ProductCard"
+import ProductModal from "./assets/components/ProductModal"
+import ProgressBar from "./assets/components/ProgressBar"
 import StudentCard from "./assets/components/StudentCard"
 
 function App() {
+  const employees = [
+    {
+      id:1,
+      name:"Neha",
+      designation:"Manager",
+      salary:37000
+    },
+    {
+      id:2,
+      name:"Ananya",
+      designation:"Developer",
+      salary:30000
+    },
+    {
+      id:3,
+      name:"Pranali",
+      designation:"Accountant",
+      salary:25000
+    },
+    {
+      id:4,
+      name:"Aniket",
+      designation:"Admin",
+      salary:40000
+    },
+
+  ]
 
   return (
     <>
@@ -71,6 +102,88 @@ function App() {
           productName="Top"
           price="599/-"
           available="Avilable"/>
+        </div>
+      </div>
+    </div>
+    <hr />
+
+    <div className="conatainer mt-3 mb-5">
+      <div className="row mt-3">
+        <div className="col-md-6">
+          <h1>FAQ's</h1>
+          <Accordian
+          id="one"
+          title="Can I change my order after placing it?"
+          content="Orders can be edited or canceled within 2 hours of checkout. After that, the package enters fulfillment and cannot be modified."/>
+          <Accordian
+          id="two"
+          title="What is your return policy?"
+          content="You can return any unused item in its original packaging within 30 days of delivery for a full refund. Exchanges are free."/>
+          <Accordian
+          id="three"
+          title="How long does standard shipping take?"
+          content="Standard shipping takes 3 to 5 business days. Once your order ships, you will receive an email with a tracking link to follow your delivery."/>
+          <Accordian
+          id="four"
+          title="Do you ship internationally?"
+          content="Yes, we ship to over 40 countries. International delivery typically takes 7 to 14 business days depending on customs clearance."/>
+        </div>
+        <div className="col-md-6">
+          <h2>My Skills</h2>
+          <ProgressBar 
+          subject="HTML"
+          percent={60}
+          color="info"/>
+          <ProgressBar 
+          subject="CSS"
+          percent={90}
+          color="danger"/>
+          <ProgressBar 
+          subject="JAVASCRIPT"
+          percent={20}
+          color="info"/>
+          <ProgressBar 
+          subject="REACT"
+          percent={80}
+          color="success"/>
+        </div>
+      </div>
+    </div>
+
+    <div className="container mb-5 mt-2">
+      <div className="row">
+        <h2>Employee Details</h2>
+        <div className="col-md-12">
+          <EmployeeTable employees={employees}/>
+        </div>
+      </div>
+    </div>
+    <hr />
+
+
+    <div className="container mb-5">
+      <div className="row">
+        <div className="col-md-4">
+          <ProductModal
+          buttonName="Delete Account"
+          id="deleteAccount"
+          title="Confirm Account Deletion"
+          body="Are you sure you want to permanently delete your account? All of your saved data, projects, and settings will be erased immediately. This action cannot be undone."
+          />
+        </div>
+        <div className="col-md-4">
+          <ProductModal
+          buttonName="Close Editor"
+          id="unsavedChanges"
+          title="Unsaved Changes"
+          body="You have unsaved edits on this page. If you leave now, your recent changes will be lost. Would you like to save your progress before exiting?"/>
+        </div>
+        <div className="col-md-4">
+          <ProductModal
+          buttonName="Subscribe Now"
+          id="newsletterSignup"
+          title="Join Our Weekly Newsletter"
+          body="Enter your email address below to get the latest product updates, coding tutorials, and exclusive tips delivered straight to your inbox every Tuesday."/>
         </div>
       </div>
     </div>
