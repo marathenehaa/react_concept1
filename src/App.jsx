@@ -1,44 +1,106 @@
 import Accordian from "./assets/components/Accordian"
+import ArrayListProps from "./assets/components/ArrayListProps"
+import BooleanButtonDisable from "./assets/components/BooleanButtonDisable"
 import Card from "./assets/components/Card"
+import DisplayStudentName from "./assets/components/DisplayStudentName"
 import EmployeeTable from "./assets/components/EmployeeTable"
+import MyButtonFunctionProps from "./assets/components/MyButtonFunctionProps"
+import ObjectEmpDetails from "./assets/components/ObjectEmpDetails"
+import ObjectStudentsProps from "./assets/components/ObjectStudentsProps"
+import PassingNullProps from "./assets/components/PassingNullProps"
 import ProductCard from "./assets/components/ProductCard"
 import ProductModal from "./assets/components/ProductModal"
 import ProgressBar from "./assets/components/ProgressBar"
 import StudentCard from "./assets/components/StudentCard"
 
 function App() {
-  const employees = [
-    {
-      id:1,
-      name:"Neha",
-      designation:"Manager",
-      salary:37000
-    },
-    {
-      id:2,
-      name:"Ananya",
-      designation:"Developer",
-      salary:30000
-    },
-    {
-      id:3,
-      name:"Pranali",
-      designation:"Accountant",
-      salary:25000
-    },
-    {
-      id:4,
-      name:"Aniket",
-      designation:"Admin",
-      salary:40000
-    },
+  // const employees = [
+  //   {
+  //     id:1,
+  //     name:"Neha",
+  //     designation:"Manager",
+  //     salary:37000
+  //   },
+  //   {
+  //     id:2,
+  //     name:"Ananya",
+  //     designation:"Developer",
+  //     salary:30000
+  //   },
+  //   {
+  //     id:3,
+  //     name:"Pranali",
+  //     designation:"Accountant",
+  //     salary:25000
+  //   },
+  //   {
+  //     id:4,
+  //     name:"Aniket",
+  //     designation:"Admin",
+  //     salary:40000
+  //   },
 
-  ]
+  // ]
+
+  const studentData ={
+    name: "Neha",
+    rollNo: 40,
+    city: "Pune",
+    course: "MERN"
+  }
+  const studentData2 ={
+    name: "Aniket",
+    rollNo: 32,
+    city: "Punawale",
+    course: "React"
+  }
+const studentData3 ={
+    name: "Tara",
+    rollNo: 76,
+    city: "Jalgoan",
+    course: "Cyber Security"
+  }
+
+const employee1 ={
+  name: "Aishwarya",
+  id: 2436,
+  designation: "Accountant",
+  salary: 20000
+}
+const employee2 ={
+  name: "Nilesh",
+  id: 6745,
+  designation: "Admin",
+  salary: 35000
+}
+const employee3 ={
+  name: "Sayali",
+  id: 7890,
+  designation: "Manager",
+  salary: 50000
+}
+
+
+const techList = ["HTML","CSS","JAVA","Python","JAVA SCRIPT","EXPRESS JS"];
+const studList = ["Neha","Ananya","Aniket","Nilesh","Sayali","Ritesh","Kavita"];
+
+
+function showMessage1(){
+  alert("This is React JS");
+}
+function showMessage2(){
+  alert("This is Node JS");
+}
+
+function displayStudent(name){
+  alert("Student Name: " + name);
+}
 
   return (
     <>
     <h1>Welcome</h1>
-    <div className="container">
+    <hr />
+    {/* <div className="container">
       <div className="row">
         <div className="col-md-4">
           <Card title="Todays Match Nz vs India" description="Cards support a wide variety of content, including images, text, list groups, links, and more. Below are examples of what’s supported."/>
@@ -51,9 +113,9 @@ function App() {
         </div>
       </div>
     </div>
-    <hr></hr>
+    <hr></hr> */}
 
-    <div className="container">
+    {/* <div className="container">
       <div className="row">
         <div className="col-md-6">
           <StudentCard name="Neha Marathe" 
@@ -81,9 +143,9 @@ function App() {
         </div>
       </div>
     </div>
-    <hr></hr>
+    <hr></hr> */}
 
-    <div className="container">
+    {/* <div className="container">
       <div className="row">
         <div className="col-md-4">
           <ProductCard image="https://trinari.in/cdn/shop/files/rn-image_picker_lib_temp_63b2ac31-9f49-457c-8829-e7ec6ac0e80d.jpg?v=1717620945&width=3840"
@@ -105,9 +167,9 @@ function App() {
         </div>
       </div>
     </div>
-    <hr />
+    <hr /> */}
 
-    <div className="conatainer mt-3 mb-5">
+    {/* <div className="conatainer mt-3 mb-5">
       <div className="row mt-3">
         <div className="col-md-6">
           <h1>FAQ's</h1>
@@ -148,9 +210,9 @@ function App() {
           color="success"/>
         </div>
       </div>
-    </div>
+    </div> */}
 
-    <div className="container mb-5 mt-2">
+    {/* <div className="container mb-5 mt-2">
       <div className="row">
         <h2>Employee Details</h2>
         <div className="col-md-12">
@@ -158,10 +220,10 @@ function App() {
         </div>
       </div>
     </div>
-    <hr />
+    <hr /> */}
 
 
-    <div className="container mb-5">
+    {/* <div className="container mb-5">
       <div className="row">
         <div className="col-md-4">
           <ProductModal
@@ -186,7 +248,75 @@ function App() {
           body="Enter your email address below to get the latest product updates, coding tutorials, and exclusive tips delivered straight to your inbox every Tuesday."/>
         </div>
       </div>
+    </div> */}
+
+    <div className="container">
+      <div className="row">
+        <div className="col-md-4">
+          <ObjectStudentsProps student={studentData}/>
+        </div>
+        <div className="col-md-4">
+          <ObjectStudentsProps student={studentData2}/>
+        </div>
+        <div className="col-md-4">
+          <ObjectStudentsProps student={studentData3}/>
+        </div>
+      </div>
     </div>
+    <hr />
+
+    <div className="container">
+      <div className="row">
+        <div className="col-md-4">
+          <ObjectEmpDetails employeee={employee1}/>
+        </div>
+        <div className="col-md-4">
+          <ObjectEmpDetails employeee={employee2}/>
+        </div>
+        <div className="col-md-4">
+          <ObjectEmpDetails employeee={employee3}/>
+        </div>
+      </div>
+    </div>
+    <hr />
+
+      <div className="container">
+        <div className="row">
+          <div className="col-md-6">
+            <ArrayListProps technologies={techList}/>
+          </div>
+          <div className="col-md-6">
+            <ArrayListProps technologies={studList}/>
+          </div>
+        </div>
+      </div>
+      <hr />
+
+      <div className="container">
+        <div className="row">
+          <div className="col-md-2">
+            <MyButtonFunctionProps handleClick={showMessage1}/>
+          </div>
+          <div className="col-md-2">
+            <MyButtonFunctionProps handleClick={showMessage2}/>
+          </div>
+          <div className="col-md-2">
+            <DisplayStudentName name="Neha Marathe" showdetails={displayStudent}/>
+          </div>
+          <div className="col-md-2">
+            <DisplayStudentName name="Aniket Shike" showdetails={displayStudent}/>
+          </div>
+          <div className="col-md-2">
+            <BooleanButtonDisable isDisable={false}/>
+          </div>
+          <div className="col-md-2">
+            <BooleanButtonDisable isDisable={true}/>
+          </div>
+          <div className="col-md-2 mb-5 mt-5">
+            <PassingNullProps name="Neha"/>
+          </div>
+        </div>
+      </div>
     </>
   )
 }
